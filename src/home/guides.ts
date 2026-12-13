@@ -81,4 +81,12 @@ export const guides: Record<string, string[]> = {
     'Share the results with the specialist.',
     'Open the timeline and use "Skip ahead in time" to see a late result.',
   ],
+  'agent-builder': [
+    'Answer the three setup questions and watch the preview change. Or press "Skip setup".',
+    'In the builder, press "Write it for me" to redraft the instructions, then pick a tone or two.',
+    'Tap a conversation starter in the preview, or type your own question.',
+    'On Knowledge, ask about gluten-free bread, upload a file and ask again.',
+    'On Share, choose a link or website and press "Publish agent".',
+    'Open Conversations, choose "Needs attention" and press "Teach the answer" on a missed question.',
+  ],
 };

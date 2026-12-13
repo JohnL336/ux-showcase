@@ -1,0 +1,30 @@
+Scenario
+
+Small business owners want an AI assistant that answers their customers' questions, but most agent builders are made for developers. They show model names, temperature sliders and empty prompt boxes, and people don't know what to write.
+
+Leading agent builders were reviewed on Mobbin: StackAI, Langdock, Sana, Mistral, Chatbase, PlayAI, Gumloop, Retool and OpenAI Platform. The best ones:
+- keep the settings on the left and a live test chat on the right,
+- split setup into a few named steps instead of one long form,
+- give examples inside empty fields,
+- let people pick a tone from chips instead of writing it,
+- hide model settings until someone asks for them.
+
+Your task
+
+Design the builder screen of a no-code agent creator for non-technical users.
+
+Consider:
+- Getting from nothing to a working agent in about two minutes.
+- Helping people who don't know what to write as instructions.
+- Showing straight away how each change affects the answers.
+- Answering only from the owner's documents, and saying "I don't know" otherwise.
+- Sharing the agent by link or on a website.
+- Seeing what people asked, and fixing answers the agent got wrong.
+Deliverable
+
+A clickable prototype that fits desktop and phone screens:
+1. A first-run setup of three questions that ends with a working agent.
+2. A builder with three steps: Persona, Knowledge and Share.
+3. A live preview chat that reacts to the settings.
+4. Save, discard and publish states.
+5. An agents list with templates, and a conversations screen where missed questions can be fixed.

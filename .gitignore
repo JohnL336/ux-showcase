@@ -27,3 +27,6 @@ dist-ssr
 .claude
 backup-before-*
 .mcp.json
+
+# Storybook build output
+storybook-static

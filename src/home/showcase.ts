@@ -11,6 +11,7 @@ const topicOf: Record<string, string> = {
   coworking: 'Work',
   access: 'Work',
   calendar: 'Work',
+  'agent-builder': 'Work',
   subscription: 'Money',
   expenses: 'Money',
   payment: 'Money',

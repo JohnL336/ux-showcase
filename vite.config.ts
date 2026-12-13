@@ -62,6 +62,7 @@ export default defineConfig(({ command }) => ({
         appointments: page('pages/appointments/index.html'),
         learning: page('pages/learning/index.html'),
         'learning-first': page('pages/learning-first/index.html'),
+        'agent-builder': page('pages/agent-builder/index.html'),
       },
     },
   },
