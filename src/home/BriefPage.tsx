@@ -5,76 +5,111 @@ import ArrowOutwardIcon from '@mui/icons-material/ArrowOutward';
 import Avatar from '@mui/material/Avatar';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
-import Card from '@mui/material/Card';
-import CardActionArea from '@mui/material/CardActionArea';
-import CardContent from '@mui/material/CardContent';
-import CardMedia from '@mui/material/CardMedia';
-import Chip from '@mui/material/Chip';
-import Container from '@mui/material/Container';
+import Link from '@mui/material/Link';
 import List from '@mui/material/List';
 import ListItem from '@mui/material/ListItem';
+import Paper from '@mui/material/Paper';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { guides } from './guides';
-import { BASE, briefUrl, label, previewUrl, prototypeUrl, topic } from './showcase';
-import { allTasks } from './taskList';
+import { BASE, briefUrl, label, previewUrl, readyTasks, topic, v3Url } from './showcase';
 import type { Task } from './taskList';
 import TaskText from './TaskText';
 import { INK, LIME } from './theme';
 
+// Same layout as the start page: a side panel that stays in view, and the content on the right.
+// Mobbin references: Glide and Zendesk customer-story pages (title and one line on the left, big picture on the right).
 export default function BriefPage({ task }: { task: Task }) {
-  const at = allTasks.indexOf(task);
-  const previous = allTasks[at - 1];
-  const next = allTasks[at + 1];
+  const at = readyTasks.indexOf(task);
+  const previous = readyTasks[at - 1];
+  const next = readyTasks[at + 1];
+  const prototype = v3Url(task);
 
   useEffect(() => {
     document.title = `${task.title} · UX Showcase`;
   }, [task]);
 
   return (
-    <Container maxWidth="md" sx={{ py: { xs: 3, md: 5 } }}>
-      <Button href={`${BASE}#work`} color="inherit" startIcon={<ArrowBackIcon />} sx={{ ml: -2, mb: 3 }}>
-        All work
-      </Button>
-      <Stack direction="row" useFlexGap sx={{ alignItems: 'center', gap: 1.5, mb: 1.5 }}>
-        <Chip label={label(task)} size="small" sx={{ bgcolor: LIME }} />
-        <Chip label={topic(task)} size="small" variant="outlined" />
-      </Stack>
-      <Typography variant="h2" component="h1" sx={{ mb: 2 }}>{task.title}</Typography>
-      <Typography variant="h6" component="p" color="text.secondary" sx={{ fontWeight: 400, mb: 3 }}>
-        {task.summary}
-      </Typography>
-      <Stack direction="row" useFlexGap sx={{ flexWrap: 'wrap', gap: 1.5, mb: 4 }}>
-        <Button variant="contained" size="large" href={prototypeUrl(task.solution.page)} endIcon={<ArrowOutwardIcon />}>
-          View prototype
+    <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '360px 1fr' }, minHeight: '100vh' }}>
+      <Box
+        component="header"
+        sx={{
+          p: { xs: 2.5, md: 4 },
+          position: { md: 'sticky' },
+          top: 0,
+          alignSelf: 'start',
+          height: { md: '100vh' },
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 3,
+          borderRight: { md: 1 },
+          borderColor: 'divider',
+        }}
+      >
+        <Link href={BASE} underline="none" color="text.primary" sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+          <Box sx={{ width: 18, height: 18, borderRadius: '50%', bgcolor: LIME, border: `2px solid ${INK}` }} />
+          <Typography variant="h6" component="span">UX Showcase</Typography>
+        </Link>
+
+        <Button href={BASE} color="inherit" startIcon={<ArrowBackIcon />} sx={{ alignSelf: 'flex-start', ml: -2 }}>
+          All work
         </Button>
-        {task.otherVersions?.map((link) => (
-          <Button key={link.page} variant="outlined" size="large" href={prototypeUrl(link.page)}>
-            {link.label}
-          </Button>
-        ))}
-      </Stack>
-      <Card sx={{ mb: 4, border: `2px solid ${INK}`, boxShadow: { xs: `4px 4px 0 ${INK}`, sm: `8px 8px 0 ${INK}` } }}>
-        <CardActionArea href={prototypeUrl(task.solution.page)} aria-label={`View prototype: ${task.title}`}>
-          <CardMedia component="img" image={previewUrl(task)} alt="" sx={{ aspectRatio: '16 / 10', objectPosition: 'top' }} />
-        </CardActionArea>
-      </Card>
-      <Typography variant="overline" color="secondary" component="p" sx={{ mb: 1 }}>The brief</Typography>
-      <Stack spacing={2}>
-        {task.parts.map((part, index) => (
-          <Card key={index}>
-            <CardContent sx={{ p: { xs: 2.5, sm: 4 } }}>
-              {part.heading && (
-                <Typography variant="h6" component="h2" sx={{ mb: 2 }}>{part.heading}</Typography>
-              )}
+
+        <Box>
+          <Typography variant="overline" color="text.secondary" component="p">
+            {label(task)} · {topic(task)}
+          </Typography>
+          <Typography variant="h3" component="h1" sx={{ mt: 0.5 }}>{task.title}</Typography>
+          <Typography color="text.secondary" sx={{ mt: 1.5 }}>{task.summary}</Typography>
+        </Box>
+
+        <Button variant="contained" size="large" href={prototype} endIcon={<ArrowOutwardIcon />} sx={{ alignSelf: 'flex-start' }}>
+          Open prototype
+        </Button>
+
+        <Stack direction="row" sx={{ mt: { md: 'auto' }, justifyContent: 'space-between', gap: 1 }} component="nav" aria-label="Other briefs">
+          {previous ? (
+            <Button variant="outlined" color="inherit" size="small" href={briefUrl(previous)} startIcon={<ArrowBackIcon />}>
+              Previous
+            </Button>
+          ) : <span />}
+          {next && (
+            <Button variant="outlined" color="inherit" size="small" href={briefUrl(next)} endIcon={<ArrowForwardIcon />}>
+              Next
+            </Button>
+          )}
+        </Stack>
+      </Box>
+
+      <Box component="main" sx={{ p: { xs: 2.5, md: 5 }, maxWidth: 880 }}>
+        <Box
+          component="a"
+          href={prototype}
+          aria-label={`Open prototype: ${task.title}`}
+          sx={{
+            display: 'block',
+            borderRadius: 4,
+            overflow: 'hidden',
+            lineHeight: 0,
+            mb: 5,
+            '&:focus-visible': { outline: `3px solid ${INK}`, outlineOffset: 3 },
+          }}
+        >
+          <Box component="img" src={previewUrl(task)} alt="" sx={{ width: '100%', aspectRatio: '16 / 10', objectFit: 'cover' }} />
+        </Box>
+
+        <Typography variant="overline" color="text.secondary" component="h2">The brief</Typography>
+        <Stack spacing={2} sx={{ mt: 1 }}>
+          {task.parts.map((part, index) => (
+            <Paper key={index} elevation={0} sx={{ p: { xs: 2.5, sm: 4 }, borderRadius: 4 }}>
+              {part.heading && <Typography variant="h6" component="h3" sx={{ mb: 2 }}>{part.heading}</Typography>}
               <TaskText part={part} />
-            </CardContent>
-          </Card>
-        ))}
-      </Stack>
-      {guides[task.id] && (
-        <Card sx={{ mt: 2, bgcolor: INK, color: '#fff', borderColor: INK }}>
-          <CardContent sx={{ p: { xs: 2.5, sm: 4 } }}>
+            </Paper>
+          ))}
+        </Stack>
+
+        {guides[task.id] && (
+          <Paper elevation={0} sx={{ mt: 2, p: { xs: 2.5, sm: 4 }, borderRadius: 4, bgcolor: INK, color: '#fff' }}>
             <Typography variant="h6" component="h2" sx={{ mb: 1 }}>How to use the prototype</Typography>
             <List disablePadding sx={{ mb: 2.5 }}>
               {guides[task.id].map((step, index) => (
@@ -88,27 +123,20 @@ export default function BriefPage({ task }: { task: Task }) {
             </List>
             <Button
               variant="contained"
-              href={prototypeUrl(task.solution.page)}
+              href={prototype}
               endIcon={<ArrowOutwardIcon />}
               sx={{ bgcolor: LIME, color: INK, '&:hover': { bgcolor: '#c4e834' } }}
             >
-              View prototype
+              Open prototype
             </Button>
-          </CardContent>
-        </Card>
-      )}
-      <Box
-        component="nav"
-        aria-label="Other briefs"
-        sx={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: 1.5, mt: 4 }}
-      >
-        {previous ? (
-          <Button variant="outlined" href={briefUrl(previous)} startIcon={<ArrowBackIcon />}>Previous brief</Button>
-        ) : <span />}
-        {next && (
-          <Button variant="contained" href={briefUrl(next)} endIcon={<ArrowForwardIcon />}>Next brief</Button>
+          </Paper>
         )}
+
+        <Typography variant="body2" color="text.secondary" sx={{ mt: 8 }}>
+          Concept prototypes built with MUI. People, companies and data in them are invented, and nothing is really
+          booked, paid or sent.
+        </Typography>
       </Box>
-    </Container>
+    </Box>
   );
 }

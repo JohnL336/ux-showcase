@@ -1,0 +1,30 @@
+Scenario
+
+Who has the problem, what they try today, and why current tools fail them. Two or three sentences, in plain words.
+
+Leading products were reviewed on Mobbin: (list the apps you looked at). The best ones:
+- (pattern 1),
+- (pattern 2),
+- (pattern 3),
+- (pattern 4).
+
+Your task
+
+Design (the core screen) of (product type) for (audience).
+
+Consider:
+- (time to first value, e.g. "from nothing to working in two minutes").
+- (the hardest moment for a beginner).
+- (how a change shows its effect straight away).
+- (trust / safety / undo).
+- (sharing or publishing).
+- (seeing results and fixing what went wrong).
+
+Deliverable
+
+A clickable prototype that fits desktop and phone screens:
+1. A first-run setup that ends with something working.
+2. (The core editor) with named steps.
+3. (A live preview or result) that reacts to the settings.
+4. Save, discard and publish states.
+5. A list with templates, and a results screen where problems can be fixed.

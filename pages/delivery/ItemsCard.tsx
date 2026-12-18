@@ -26,7 +26,7 @@ function ItemsCard({ cancelled, onCancel }: { cancelled: ItemId[]; onCancel: (id
         const text = { textDecoration: gone ? 'line-through' : 'none', color: gone ? 'text.secondary' : 'text.primary' };
         return (
           <Box key={item.id} sx={{ display: 'flex', gap: 1.25, py: 1.25, borderBottom: 1, borderColor: 'divider', '&:last-child': { borderBottom: 0 } }}>
-            <Avatar sx={{ bgcolor: '#f2f2ee', color: 'text.primary', width: 36, height: 36 }}><Icon fontSize="small" /></Avatar>
+            <Avatar sx={{ bgcolor: '#f0f2f9', color: 'text.primary', width: 36, height: 36 }}><Icon fontSize="small" /></Avatar>
             <Box sx={{ flex: 1, minWidth: 0 }}>
               <Box sx={{ display: 'flex', justifyContent: 'space-between', gap: 1 }}>
                 <Typography variant="body2" sx={{ ...text, fontWeight: 600 }}>{item.name}</Typography>

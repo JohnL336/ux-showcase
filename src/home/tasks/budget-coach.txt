@@ -1,0 +1,27 @@
+Scenario
+
+Many people want to save money but have never made a budget. They don't know how much to set aside, what counts as a need or a want, or where to start.
+
+Leading budgeting apps were reviewed on Mobbin: Buddy, Rocket Money, Copilot, KOHO, PayPal, Monzo, Cleo and Kit. The best ones:
+- ask one question per screen and show progress,
+- suggest a sensible default instead of a blank form,
+- update numbers live while you type,
+- finish setup later with a checklist on the home screen,
+- answer "how much can I still spend?" at a glance.
+
+Your task
+
+Create a responsive web app that teaches people how to budget and save.
+
+Consider:
+- A fast, low-friction first run: no sign-up and no bank connection.
+- Teaching inside the setup, so people learn by doing.
+- A simple starting split (50% needs, 30% wants, 20% savings) that people can adjust.
+- A first savings goal, with the monthly amount needed to reach it.
+- Short lessons that lead straight back into the tools.
+Deliverable
+
+A clickable prototype that fits desktop and phone screens:
+1. A first run in three steps: income, split and first goal.
+2. A home screen with what is left to spend and a setup checklist.
+3. Budget, goals and lessons screens.

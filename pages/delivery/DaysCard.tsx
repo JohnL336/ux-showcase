@@ -37,8 +37,8 @@ function DaysCard({ plan, items }: { plan: Plan | null; items: Item[] }) {
         {DAYS.map((day) => {
           const away = day <= 13;
           const mark = marks[day];
-          // Green: she is home. Amber: waits at a pickup point. Red: she would miss it.
-          const tone = !away ? 'success.main' : mark === 'Pickup' ? 'warning.main' : 'primary.main';
+          // Green: she is home. Amber: waits at a pickup point. Red: she would miss it. (Red is only for problems.)
+          const tone = !away ? 'success.main' : mark === 'Pickup' ? 'warning.main' : 'error.main';
           return (
             <Box component="li" key={day} sx={{ display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', alignItems: 'center' }}>
               <Typography variant="caption" sx={{ fontWeight: 700, color: tone }}>{mark}</Typography>

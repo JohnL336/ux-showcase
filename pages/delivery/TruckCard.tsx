@@ -5,7 +5,7 @@ import type { Item, Shipment } from './data';
 
 const wheel = { position: 'absolute', bottom: 0, width: 30, height: 30, borderRadius: '50%', bgcolor: '#222226', border: '7px solid #55555c' };
 
-// A lorry drawn with boxes. The red stripes show how many items arrive when Sophie is home.
+// A lorry drawn with boxes. The blue stripes show how many items arrive when Sophie is home.
 function TruckCard({ list, items }: { list: Shipment[]; items: Item[] }) {
   const count = (state: Shipment['state']) => list.filter((s) => s.state === state).reduce((n, s) => n + s.items.length, 0);
   const ready = count('ok');
@@ -25,7 +25,7 @@ function TruckCard({ list, items }: { list: Shipment[]; items: Item[] }) {
           <Box sx={{ position: 'absolute', left: 9, top: 9, width: 28, height: 20, bgcolor: '#4a5560', borderRadius: '8px 3px 3px 3px' }} />
         </Box>
         <Box sx={{ position: 'relative', flex: 1, height: 82, bgcolor: '#e4e5e6', borderRadius: '5px', overflow: 'hidden', display: 'grid', placeItems: 'center' }}>
-          <Box sx={{ position: 'absolute', inset: 0, width: `${percent}%`, background: 'repeating-linear-gradient(135deg, #d92631 0 12px, #e4555e 12px 24px)' }} />
+          <Box sx={{ position: 'absolute', inset: 0, width: `${percent}%`, background: 'repeating-linear-gradient(135deg, #4169e1 0 12px, #6c8ae8 12px 24px)' }} />
           <Typography component="p" sx={{ position: 'relative', fontSize: 26, fontWeight: 700, px: 1, borderRadius: 1, bgcolor: '#ffffff', color: 'primary.main' }}>{percent}%</Typography>
         </Box>
         <Box sx={{ ...wheel, left: 12 }} />

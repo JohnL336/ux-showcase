@@ -81,6 +81,12 @@ export const guides: Record<string, string[]> = {
     'Share the results with the specialist.',
     'Open the timeline and use "Skip ahead in time" to see a late result.',
   ],
+  'budget-coach': [
+    'Press "Get started", enter an income and keep or adjust the 50/30/20 split.',
+    'Pick a first goal and watch the monthly amount update.',
+    'On the home screen, log an expense and finish a lesson from the checklist.',
+    'Or press "Explore with sample numbers" to skip setup. "Start over" clears everything.',
+  ],
   'agent-builder': [
     'Answer the three setup questions and watch the preview change. Or press "Skip setup".',
     'In the builder, press "Write it for me" to redraft the instructions, then pick a tone or two.',

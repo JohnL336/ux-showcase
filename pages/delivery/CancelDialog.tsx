@@ -30,7 +30,7 @@ function CancelDialog({ item, others, onKeep, onCancel }: Props) {
           </DialogContent>
           <DialogActions sx={{ px: 3, pb: 2, justifyContent: 'space-between' }}>
             <Button variant="outlined" color="error" onClick={onCancel}>Yes, cancel item</Button>
-            <Button variant="contained" color="secondary" onClick={onKeep} autoFocus>Keep item</Button>
+            <Button variant="contained" onClick={onKeep} autoFocus>Keep item</Button>
           </DialogActions>
         </>
       )}

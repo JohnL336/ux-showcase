@@ -44,7 +44,7 @@ function Tile({ value, title, selected, off, children }: { value: string; title:
       value={value}
       disabled={!!off}
       control={<Radio size="small" sx={{ alignSelf: 'flex-start', py: 0 }} />}
-      sx={{ m: 0, p: 1.25, alignItems: 'flex-start', border: 1, borderRadius: 1, borderColor: selected ? 'primary.main' : 'divider', bgcolor: selected ? '#fdecee' : off ? '#f6f6f3' : 'transparent' }}
+      sx={{ m: 0, p: 1.25, alignItems: 'flex-start', border: 1, borderRadius: 1, borderColor: selected ? 'primary.main' : 'divider', bgcolor: selected ? '#ebf0fd' : off ? '#f5f6fa' : 'transparent' }}
       label={
         <Box sx={{ pl: 0.5 }}>
           <Typography variant="h3" component="p">{title}</Typography>

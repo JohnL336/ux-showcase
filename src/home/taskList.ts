@@ -4,6 +4,7 @@ import appointments from './tasks/appointments.txt?raw';
 import booking from './tasks/booking-brief.txt?raw';
 import budget from './tasks/budget.txt?raw';
 import agentBuilder from './tasks/agent-builder.txt?raw';
+import budgetCoach from './tasks/budget-coach.txt?raw';
 import calendar from './tasks/calendar.txt?raw';
 import coworking from './tasks/coworking.txt?raw';
 import delivery from './tasks/delivery.txt?raw';
@@ -62,7 +63,8 @@ export const exercises: Task[] = [
   { ...exercise(10, 'learning', 'Create a personalized learning plan', 'Plan three linked courses in four weeks and adjust when life gets in the way.', learning), otherVersions: [{ label: 'First version', page: 'learning-first' }] },
   exercise(11, 'budget', 'Manage a shared household budget', 'See spending together, fix a wrong category and settle approvals and disputes.', budget),
   exercise(12, 'appointments', 'Coordinate appointments across providers', 'Book three linked appointments in order and control who sees the results.', appointments),
-  exercise(13, 'agent-builder', 'Build an AI agent without code', 'Create, test and share a customer-service agent in two minutes.', agentBuilder),
+  exercise(13, 'budget-coach', 'Teach budgeting and saving', 'Build a first budget and savings goal in two minutes, learning as you go.', budgetCoach),
+  exercise(14, 'agent-builder', 'Build an AI agent without code', 'Create, test and share a customer-service agent in two minutes.', agentBuilder),
 ];
 
 export const earlier: Task[] = [

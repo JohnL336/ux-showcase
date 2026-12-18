@@ -19,7 +19,7 @@ const ROUTE = 'M350 320 L430 232 C455 205 490 212 530 200 S570 175 590 152 L650 
 const PLACE = { home: 'Home', pickup: 'Pickup point', other: 'New address' };
 
 const road = { position: 'absolute', bgcolor: '#ffffff' };
-const block = { position: 'absolute', bgcolor: '#f9e1e1', borderRadius: 1 };
+const block = { position: 'absolute', bgcolor: '#dde5fa', borderRadius: 1 };
 const glass = { bgcolor: 'rgba(255,255,255,0.9)', borderRadius: '14px', p: 1.5 };
 
 type Props = {
@@ -54,7 +54,7 @@ function MapHero(props: Props) {
   return (
     <Card sx={{ position: 'relative', display: 'flex', flexDirection: 'column', minHeight: { md: 320 } }}>
       {/* The map and route are decoration; the same facts are written in the cards. */}
-      <Box aria-hidden sx={{ position: { xs: 'relative', md: 'absolute' }, inset: { md: 0 }, height: { xs: 190, md: 'auto' }, overflow: 'hidden', bgcolor: '#efefec' }}>
+      <Box aria-hidden sx={{ position: { xs: 'relative', md: 'absolute' }, inset: { md: 0 }, height: { xs: 190, md: 'auto' }, overflow: 'hidden', bgcolor: '#eceef5' }}>
         {[8, 30, 52, 74, 92].map((top) => (
           <Box key={`h${top}`} sx={{ ...road, left: '-5%', right: '-5%', top: `${top}%`, height: 7, transform: 'rotate(-5deg)' }} />
         ))}
@@ -69,7 +69,7 @@ function MapHero(props: Props) {
         </SvgIcon>
         {list.map((s, i) => (
           <Box key={s.key} sx={{ position: 'absolute', left: `${(stops[i].x / 960) * 100}%`, top: `${(stops[i].y / 320) * 100}%` }}>
-            <Avatar sx={{ position: 'absolute', transform: 'translate(-50%, -50%)', width: 30, height: 30, fontSize: 13, bgcolor: 'primary.main', boxShadow: '0 0 0 7px rgba(217,38,49,0.2)' }}>
+            <Avatar sx={{ position: 'absolute', transform: 'translate(-50%, -50%)', width: 30, height: 30, fontSize: 13, bgcolor: 'primary.main', boxShadow: '0 0 0 7px rgba(65,105,225,0.22)' }}>
               {i + 1}
             </Avatar>
             <Box sx={{ ...glass, position: 'absolute', top: 24, transform: 'translateX(-50%)', py: 0.25, px: 1, whiteSpace: 'nowrap' }}>
@@ -99,7 +99,7 @@ function MapHero(props: Props) {
       )}
 
       <Box role="status" sx={{ ...glass, display: 'flex', gap: 1.5, position: { xs: 'relative', md: 'absolute' }, right: { md: 12 }, bottom: { md: 12 }, width: { md: 300 }, m: { xs: 1.5, md: 0 }, mt: { xs: 0 }, border: 1, borderColor: 'divider' }}>
-        <Avatar sx={{ bgcolor: 'primary.main', width: 28, height: 28 }}><NotificationsNoneIcon fontSize="small" /></Avatar>
+        <Avatar sx={{ bgcolor: !plan && items.length > 0 ? 'error.main' : 'primary.main', width: 28, height: 28 }}><NotificationsNoneIcon fontSize="small" /></Avatar>
         <Box>
           <Typography variant="h3" component="p">{title}</Typography>
           <Typography variant="caption" component="p" sx={{ color: 'text.secondary' }}>{text}</Typography>

@@ -35,7 +35,7 @@ function Sidebar({ canChange, onChange }: { canChange: boolean; onChange: () => 
       </Box>
 
       <Card sx={{ display: 'flex', alignItems: 'center', gap: 1.25, p: 1.25 }}>
-        <Avatar sx={{ bgcolor: '#e4e9e9', color: 'text.secondary', fontSize: 14 }}>BE</Avatar>
+        <Avatar sx={{ bgcolor: '#e3e8f7', color: 'text.secondary', fontSize: 14 }}>BE</Avatar>
         <Box>
           <Typography variant="caption" component="p" sx={{ color: 'text.secondary' }}>Store</Typography>
           <Typography variant="body2" sx={{ fontWeight: 600, lineHeight: 1.3 }}>{STORE}</Typography>

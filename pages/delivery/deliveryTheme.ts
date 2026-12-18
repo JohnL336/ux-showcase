@@ -3,16 +3,16 @@ import { createTheme } from '@mui/material/styles';
 // All the colours and shapes of the delivery page live in this file.
 const deliveryTheme = createTheme({
   palette: {
-    primary: { main: '#d92631', contrastText: '#ffffff' },
-    // Near-black, for the safe choice where a red button would look like a warning.
+    primary: { main: '#4169e1', contrastText: '#ffffff' },
+    // Near-black, used for the initial in the sidebar.
     secondary: { main: '#222226', contrastText: '#ffffff' },
     success: { main: '#1d7a46' },
     warning: { main: '#8f5200' },
     error: { main: '#b3161f' },
     info: { main: '#245a9c' },
-    background: { default: '#f2f2ee', paper: '#ffffff' },
+    background: { default: '#f0f2f9', paper: '#ffffff' },
     text: { primary: '#222226', secondary: '#66666d' },
-    divider: '#e8e8e4',
+    divider: '#e3e6f0',
   },
   typography: {
     fontFamily: 'Manrope, sans-serif',
