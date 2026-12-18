@@ -1,24 +1,24 @@
 // Short "how to use the prototype" steps shown under each brief.
 export const guides: Record<string, string[]> = {
   booking: [
-    'Compare the two Thursday classes.',
-    'Press "Book Yoga", read the details, then "Confirm booking".',
-    'Also try "Join waitlist" on the full Pilates class.',
+    'Compare the two Thursday classes and the chart that shows where they overlap.',
+    'Press "Book Yoga", read the details on the review step, then "Confirm booking".',
+    'Go back and try "Join waitlist" on the full Pilates class. You can also use the steps at the top to move between screens.',
   ],
   library: [
-    'Find the book with the earliest pickup deadline.',
-    'Press "Pickup instructions" on a ready book.',
-    'Close the window and compare the other books.',
+    'Find the book marked "Collect this first".',
+    'Press "Pickup instructions" on a ready book, then "Get directions" or "Close".',
+    'Compare the other ready book and the book that is still waiting.',
   ],
   dinner: [
-    'Change the bill or the tip.',
-    'Choose who covers the tip and watch the amounts update.',
-    'Press "Review split", then "Save split".',
+    'Change the bill or the tip and watch "What everyone owes" update.',
+    'Choose who covers the tip.',
+    'Press "Review split", check the summary, then press "Save split".',
   ],
   returns: [
     'Press "Return items".',
-    'Keep the jacket ticked, choose a reason and press "Create return".',
-    'On the last screen, press "Email me the code".',
+    'Keep the jacket ticked, choose a reason (try "Other" and describe it) and press "Create return".',
+    'On the last step, read "At drop-off" and press "Email me the code".',
   ],
   meeting: [
     'Read the summary and action items.',
@@ -27,9 +27,9 @@ export const guides: Record<string, string[]> = {
     'Press "Review and share", then "Share now".',
   ],
   coworking: [
-    'Compare the workspaces for the day with two calls.',
-    'Press "Plan this" and check the choices.',
-    'Press "Confirm booking". Availability changes once, so pick another option and confirm again.',
+    'Compare the workspaces for the day with two calls, and add the ones you want with "Add to plan".',
+    'Press "Review booking" and check the choices and the price.',
+    'Press "Confirm booking". Availability changes once, so go back to your choices, pick another option and confirm again.',
   ],
   subscription: [
     'Press "Cancel subscription" or "Pause subscription".',
