@@ -72,8 +72,8 @@ const pageInputs = Object.fromEntries(
 // https://vite.dev/config/
 export default defineConfig(({ command }) => ({
   plugins: [react(), backToTask()],
-  // Online (GitHub Pages) the site lives at /mui-record/. On your computer it stays at the top.
-  base: command === 'build' ? '/mui-record/' : '/',
+  // Online (GitHub Pages) the site lives at /ux-showcase/. On your computer it stays at the top.
+  base: command === 'build' ? '/ux-showcase/' : '/',
   build: {
     // Every page is built, not only the main one.
     rollupOptions: {

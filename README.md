@@ -4,7 +4,7 @@ A UX / UI practice portfolio: clickable prototypes built with React, Vite and MU
 
 ## Open it online
 
-**<https://johnl336.github.io/mui-record/>**
+**<https://johnl336.github.io/ux-showcase/>**
 
 The start page shows all 16 pieces. Each one has a prototype and a brief page with the scenario, the task, the deliverable and short instructions. The pages fit both desktop and phone screens.
 
