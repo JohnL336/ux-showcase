@@ -1,6 +1,7 @@
 // How each task is shown in the portfolio: its topic and its picture.
 import { allTasks } from './taskList';
 import type { Task } from './taskList';
+import { readyIds } from './readyIds';
 
 export const BASE = import.meta.env.BASE_URL;
 
@@ -30,10 +31,8 @@ const topicOf: Record<string, string> = {
 // A new task without a topic still appears under "All work".
 export const topic = (task: Task) => topicOf[task.id] ?? 'Other';
 
-// The pieces that already have a third version (V3). All the others are greyed out on the start page
-// and their prototype links do not open yet. Add an id here when its V3 is done.
-const readyIds = new Set(['coworking', 'library', 'dinner', 'returns', 'booking']);
-export const isReady = (task: Task) => readyIds.has(task.id);
+// The pieces that already have a third version (V3), listed in readyIds.ts. The others stay hidden.
+export const isReady = (task: Task) => readyIds.includes(task.id);
 
 // The list shown on the site: only the finished pieces, in order.
 export const readyTasks = allTasks.filter(isReady);

@@ -2,6 +2,7 @@ import { existsSync, readdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import react from '@vitejs/plugin-react'
 import { defineConfig, type Plugin } from 'vite'
+import { readyIds } from './src/home/readyIds.ts'
 
 const page = (path: string) => fileURLToPath(new URL(path, import.meta.url))
 const pagesFolder = page('pages')
@@ -59,10 +60,12 @@ function backToTask(): Plugin {
   }
 }
 
-// Every folder in "pages" that has an index.html is built, so a new prototype needs no change here.
+// Only the finished pieces (src/home/readyIds.ts) are built and put online. The other pages stay on your
+// computer (localhost shows them all) until their id is added to that list.
 const pageInputs = Object.fromEntries(
   readdirSync(pagesFolder, { withFileTypes: true })
     .filter((entry) => entry.isDirectory() && existsSync(`${pagesFolder}/${entry.name}/index.html`))
+    .filter((entry) => readyIds.includes(entry.name.replace(/-v\d+$/, '')))
     .map((entry) => [entry.name, page(`pages/${entry.name}/index.html`)]),
 )
 
