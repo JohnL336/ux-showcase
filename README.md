@@ -1,4 +1,4 @@
-# MUI practice pages
+# UX / UI practice portfolio
 
 A UX / UI practice portfolio: clickable prototypes built with React, Vite and MUI (Material UI). All the people, companies and data in them are invented.
 
