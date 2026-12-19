@@ -30,7 +30,8 @@ function DropOffPage({ reason, onBack }: { reason: string; onBack: () => void })
   return (
     <Grid container columns={{ xs: 4, sm: 8, md: 12 }} rowSpacing={{ xs: 5, lg: 8 }} columnSpacing={{ xs: 2, sm: 3, md: 4 }}>
       <Grid size={{ xs: 4, sm: 8, md: 12, lg: 8 }} sx={{ ...mainPaper, gap: 4 }}>
-        <Box sx={{ display: 'flex', gap: 2, alignItems: 'flex-start' }} role="status">
+        {/* The whole first section is centred, with the tick above the title. */}
+        <Box sx={{ display: 'flex', gap: 2, flexDirection: 'column', alignItems: 'center', textAlign: 'center' }} role="status">
           <CheckIcon color="success" aria-hidden sx={{ fontSize: 48, flexShrink: 0 }} />
           <Box>
             <Typography variant="h4" component="h1" gutterBottom>
@@ -40,9 +41,9 @@ function DropOffPage({ reason, onBack }: { reason: string; onBack: () => void })
           </Box>
         </Box>
 
-        <Box component="section" aria-labelledby="code-title" sx={{ display: 'flex', flexDirection: { xs: 'column', sm: 'row' }, alignItems: { sm: 'center' }, gap: 3 }}>
+        <Box component="section" aria-labelledby="code-title" sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 3, textAlign: 'center' }}>
           <SampleCode />
-          <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 2 }}>
+          <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: { xs: 'stretch', sm: 'center' }, alignSelf: 'stretch', gap: 2 }}>
             <Typography variant="h6" component="h2" id="code-title">
               Your QR code
             </Typography>

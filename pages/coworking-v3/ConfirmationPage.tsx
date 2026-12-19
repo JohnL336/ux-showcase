@@ -49,7 +49,7 @@ function ConfirmationPage({ plan, onCalendar, onCancel, onHome }: Props) {
           <Button color="primary" variant="outlined" size="large" onClick={onHome}>
             Back to search
           </Button>
-          <Button variant="outlined" color="error" size="large" onClick={onCancel}>
+          <Button variant="text" color="error" size="large" onClick={onCancel}>
             Cancel booking
           </Button>
         </Box>

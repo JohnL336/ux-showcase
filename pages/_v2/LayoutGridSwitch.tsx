@@ -5,6 +5,7 @@ import Switch from '@mui/material/Switch';
 
 // Stays on when a screen change redraws the footer. Reloading the page turns it off.
 let remembered = false;
+const SHOW: boolean = false;
 
 // The "Show layout grid" switch for the prototype settings at the bottom of a page.
 // It draws the grid over the page in 1px red lines: 4 columns on phones, 8 on tablets,
@@ -32,6 +33,9 @@ function LayoutGridSwitch() {
     observer.observe(document.body);
     return () => observer.disconnect();
   }, [on]);
+
+  // Hidden on all prototypes for now. Set SHOW to true to bring the switch back.
+  if (!SHOW) return null;
 
   return (
     <>

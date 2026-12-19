@@ -15,25 +15,38 @@ import { summaryPaper } from './summaryPaper';
 import { itemPhoto, items, order } from './returnData';
 import { mainPaper } from '../_v2/withV2Rules';
 
+// Short form for the progress steps: "Friday 1 January 2027" becomes "1 Jan".
+const shortDate = (date: string) => date.replace(/^\D+/, '').replace(/(\d+) (\w{3})\w* \d{4}/, '$1 $2');
+
 // Frame 1: where the order is in time, what is in it, and the one action.
 function OrderPage({ onReturn }: { onReturn: () => void }) {
   return (
     <Grid container columns={{ xs: 4, sm: 8, md: 12 }} rowSpacing={{ xs: 5, lg: 8 }} columnSpacing={{ xs: 2, sm: 3, md: 4 }}>
       <Grid size={{ xs: 4, sm: 8, md: 12, lg: 8 }} sx={{ ...mainPaper, gap: 4 }}>
-        <Typography variant="h4" component="h1">
+        <Typography variant="h4" component="h1" sx={{ mb: -1 }}>
           Order #1042
         </Typography>
 
         {/* Where the order is now: delivered, with the return deadline as the next date. */}
-        <Stepper activeStep={2} alternativeLabel aria-label="Order progress">
+        <Stepper
+          activeStep={2}
+          alternativeLabel
+          aria-label="Order progress"
+          sx={{
+            // The tick is a hole in the circle, so the dark colour behind it gives it the same colour as the numbers.
+            '& .MuiStepIcon-root.Mui-completed': { bgcolor: 'secondary.main', borderRadius: '50%' },
+            '& .MuiStepLabel-label.MuiStepLabel-alternativeLabel': { mt: 1 },
+            '& .MuiStepLabel-label .MuiTypography-caption': { display: 'block', mt: 0.5, lineHeight: 1.4 },
+          }}
+        >
           <Step completed>
-            <StepLabel optional={<Typography variant="caption">{order.ordered}</Typography>}>Ordered</StepLabel>
+            <StepLabel optional={<Typography variant="caption">{shortDate(order.ordered)}</Typography>}>Ordered</StepLabel>
           </Step>
           <Step completed>
-            <StepLabel optional={<Typography variant="caption">{order.delivered}</Typography>}>Delivered</StepLabel>
+            <StepLabel optional={<Typography variant="caption">{shortDate(order.delivered)}</Typography>}>Delivered</StepLabel>
           </Step>
           <Step>
-            <StepLabel optional={<Typography variant="caption">{order.returnBy}</Typography>}>Return by</StepLabel>
+            <StepLabel optional={<Typography variant="caption">{shortDate(order.returnBy)}</Typography>}>Return by</StepLabel>
           </Step>
         </Stepper>
 
@@ -67,7 +80,7 @@ function OrderPage({ onReturn }: { onReturn: () => void }) {
         <Divider sx={{ mx: { xs: -2.5, md: -4 } }} />
 
         <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 2 }}>
-          <Button variant="contained" size="large" onClick={onReturn}>
+          <Button variant="contained" size="large" onClick={onReturn} sx={{ width: { xs: '100%', sm: 'auto' } }}>
             Return items
           </Button>
           <Typography variant="caption">You choose which items on the next page.</Typography>

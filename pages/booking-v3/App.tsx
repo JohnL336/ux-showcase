@@ -71,7 +71,21 @@ function App() {
               {studio.name}
             </Typography>
           </ButtonBase>
-          <Stepper activeStep={screen === 2 ? 3 : screen} aria-label="Booking steps" sx={{ flex: { xs: '1 1 100%', sm: 1 }, order: { xs: 3, sm: 0 }, maxWidth: { sm: 460 }, pb: { xs: 0.5, sm: 0 } }}>
+          <Stepper activeStep={screen === 2 ? 3 : screen} aria-label="Booking steps" sx={(theme) => ({
+              flex: { xs: '1 1 100%', sm: 1 },
+              order: { xs: 3, sm: 0 },
+              maxWidth: { sm: 460 },
+              pb: { xs: 0.5, sm: 0 },
+              // On a phone the labels sit under their circles, lined up on the left.
+              [theme.breakpoints.down('sm')]: {
+                alignItems: 'flex-start',
+                '& .MuiStepLabel-root': { flexDirection: 'column', alignItems: 'flex-start', gap: 0.5 },
+                '& .MuiStepLabel-iconContainer': { pr: 0 },
+                '& .MuiStepLabel-labelContainer': { textAlign: 'left' },
+                // Keeps the joining line level with the middle of the 24px circles.
+                '& .MuiStepConnector-root': { alignSelf: 'flex-start', mt: '12px' },
+              },
+            })}>
             {steps.map((label, i) => (
               <Step key={label}>
                 <StepButton disabled={!reachable[i]} onClick={() => go(targets[i])} aria-current={i === screen ? 'step' : undefined}>

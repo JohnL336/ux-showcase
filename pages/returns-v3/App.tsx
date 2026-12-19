@@ -72,12 +72,21 @@ function App() {
             <Stepper
               activeStep={screen}
               aria-label="Return steps"
-              sx={{
+              sx={(theme) => ({
                 maxWidth: 560,
                 '& .MuiStepIcon-root': { color: 'text.disabled' },
                 '& .MuiStepIcon-root.Mui-active, & .MuiStepIcon-root.Mui-completed': { color: 'secondary.main' },
                 '& .MuiStepIcon-text': { fill: '#ffffff' },
-              }}
+                // On a phone the labels sit under their circles, lined up on the left.
+                [theme.breakpoints.down('sm')]: {
+                  alignItems: 'flex-start',
+                  '& .MuiStepLabel-root': { flexDirection: 'column', alignItems: 'flex-start', gap: 0.5 },
+                  '& .MuiStepLabel-iconContainer': { pr: 0 },
+                  '& .MuiStepLabel-labelContainer': { textAlign: 'left' },
+                  // Keeps the joining line level with the middle of the 24px circles.
+                  '& .MuiStepConnector-root': { alignSelf: 'flex-start', mt: '12px' },
+                },
+              })}
             >
               {steps.map((label, i) => (
                 <Step key={label} completed={i < screen || (i === 2 && createdReason !== null && screen === 2)}>

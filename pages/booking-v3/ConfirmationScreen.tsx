@@ -46,7 +46,7 @@ function ConfirmationScreen({ onBack, onNotice }: Props) {
           <Button color="primary" variant="outlined" size="large" onClick={() => onNotice('Get directions: not part of this prototype.')}>
             Get directions
           </Button>
-          <Button color="primary" variant="outlined" size="large" onClick={onBack}>
+          <Button color="primary" variant="text" size="large" onClick={onBack}>
             Back to classes
           </Button>
         </Box>
