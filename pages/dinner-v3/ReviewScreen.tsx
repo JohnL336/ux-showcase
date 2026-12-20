@@ -8,6 +8,7 @@ import Typography from '@mui/material/Typography';
 import { mainPaper } from '../_v2/withV2Rules';
 import { sidePaper } from '../_v2/sidePaper';
 import { billLine, type BillDetails } from './billDetails';
+import reveal from '../_v2/reveal';
 import { OwesList, PaybackList } from './Breakdown';
 import { money, spareCentsNote, type Split, type TipPayer } from './split';
 
@@ -23,7 +24,7 @@ function ReviewScreen({ split, details, payer, saved, onEdit, onSave }: Props) {
       </Button>
       <Grid container columns={{ xs: 4, sm: 8, md: 12 }} rowSpacing={{ xs: 5, lg: 8 }} columnSpacing={{ xs: 2, sm: 3, md: 4 }}>
         <Grid size={{ xs: 4, sm: 8, md: 12, lg: 8 }} sx={{ ...mainPaper, gap: 3 }}>
-          {saved && <Alert severity="success">Split saved: {billLine(details)}. Total recorded: {money(split?.total)}.</Alert>}
+          {saved && <Alert id="saved" severity="success" sx={{ scrollMarginTop: 16 }}>Split saved: {billLine(details)}. Total recorded: {money(split?.total)}.</Alert>}
           <Box>
             <Typography variant="h5" component="h2" gutterBottom>
               {details.name}
@@ -59,7 +60,7 @@ function ReviewScreen({ split, details, payer, saved, onEdit, onSave }: Props) {
           {spare && <Alert severity="info">{spare}</Alert>}
           <Divider />
           <Box sx={{ display: 'flex', flexDirection: { xs: 'column', sm: 'row' }, gap: 2 }}>
-            <Button variant="contained" size="large" disabled={saved} onClick={onSave}>
+            <Button variant="contained" size="large" disabled={saved} onClick={() => { onSave(); reveal('saved'); }}>
               {saved ? 'Saved' : 'Save split'}
             </Button>
             <Button color="primary" variant="outlined" size="large" onClick={onEdit}>

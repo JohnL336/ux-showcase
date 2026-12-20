@@ -54,7 +54,7 @@ function AppShell({ step, title, children, footer, onHome, reachable, onStep }: 
             },
           })}>
             {steps.map((label, i) => (
-              <Step key={label}>
+              <Step key={label} disabled={!reachable[i]}>
                 <StepButton disabled={!reachable[i]} onClick={() => onStep(i)} aria-current={i === step ? 'step' : undefined}>
                   {label}
                 </StepButton>

@@ -1,6 +1,6 @@
 Scenario
 Taylor has a professional subscription to a cloud storage service.
-The subscription costs €18/month and renews on December 15.
+The subscription costs $18/month and renews on December 15.
 Taylor currently uses 180 GB of the available 500 GB.
 Taylor wants to cancel because they no longer need the premium features.
 However, the free plan only provides 100 GB of storage.

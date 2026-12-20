@@ -1,6 +1,6 @@
 Scenario
 A company uses a cloud design platform with a subscription covering 10 employees.
-The monthly subscription costs €120.
+The monthly subscription costs $120.
 The latest payment failed because the company's bank card expired.
 The platform has the following rules:
 

@@ -33,6 +33,8 @@ function App() {
   const [dialogOpen, setDialogOpen] = useState(false);
   const [booked, setBooked] = useState<Plan | null>(null);
   const [notice, setNotice] = useState('');
+  // Step 2 opens only once "Continue" has been pressed.
+  const [started, setStarted] = useState(() => stepOf(here()) !== null);
 
   const step = stepOf(path);
   const planId = planOf(picked);
@@ -96,7 +98,7 @@ function App() {
       title={titles[screen]}
       onHome={() => go(SEARCH)}
       footer={footer}
-      reachable={[true, planId !== null, booked !== null]}
+      reachable={[true, started && planId !== null, booked !== null]}
       onStep={(i) => go([SEARCH, CONFIGURE, CONFIRMED][i])}
     >
       {screen === 2 && booked ? (
@@ -113,7 +115,7 @@ function App() {
       ) : screen === 1 && planId ? (
         <ConfigurePage planId={planId} length={length} taken={taken} onChoose={choose} onBack={() => go(SEARCH)} onConfirm={confirm} />
       ) : (
-        <SearchPage length={length} taken={taken} picked={picked} onLength={setLength} onToggle={toggle} onUse={choose} onContinue={() => go(CONFIGURE)} />
+        <SearchPage length={length} taken={taken} picked={picked} onLength={setLength} onToggle={toggle} onUse={choose} onContinue={() => { setStarted(true); go(CONFIGURE); }} />
       )}
 
       <ChangedDialog

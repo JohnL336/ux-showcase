@@ -58,7 +58,9 @@ foreach ($name in $Names) {
   # The space is filled with a light shade of the page's own main colour.
   $main = Get-MainColor $source
   # Pages whose picture is pale like its background get a stronger background colour for more contrast.
-  $weight = if ($name -in 'dinner', 'coworking') { 0.65 } else { 0.35 }
+  $weight = if ($name -in 'dinner', 'coworking', 'payment', 'learning', 'delivery', 'expenses', 'calendar', 'access', 'budget', 'subscription', 'appointments') { 0.65 } else { 0.35 }
+  # The flight page is pale blue all over, so its background starts from its strong button blue.
+  if ($name -eq 'flight') { $main = [System.Drawing.Color]::FromArgb(2, 119, 189); $weight = 0.4 }
   $mix = { param($c) [int]($c * $weight + 255 * (1 - $weight)) }.GetNewClosure()
   $g.Clear([System.Drawing.Color]::FromArgb((& $mix $main.R), (& $mix $main.G), (& $mix $main.B)))
   # Cut the strip off first, so none of its dark edge bleeds in while shrinking.

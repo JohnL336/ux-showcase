@@ -2,18 +2,18 @@ Scenario
 
 Olivia and James share a household budget.
 
-They have a joint monthly budget of €2,400.
+They have a joint monthly budget of $2,400.
 
 Their current expenses are:
 Category	Budget	Spent
-Rent	€1,000	€1,000
-Groceries	€450	€380
-Utilities	€250	€210
-Transport	€200	€160
-Entertainment	€200	€240
-Other	€300	€120
+Rent	$1,000	$1,000
+Groceries	$450	$380
+Utilities	$250	$210
+Transport	$200	$160
+Entertainment	$200	$240
+Other	$300	$120
 
-James has just added a €90 grocery transaction.
+James has just added a $90 grocery transaction.
 
 Olivia notices that the entertainment budget has already been exceeded.
 
@@ -21,9 +21,9 @@ They have different permissions:
 - Both can add transactions.
 - Both can edit categories.
 - Only Olivia can change monthly budgets.
-- Transactions above €150 require confirmation from both users.
+- Transactions above $150 require confirmation from both users.
 - Either person can mark a transaction as disputed.
-James also accidentally categorizes a €60 restaurant payment as groceries.
+James also accidentally categorizes a $60 restaurant payment as groceries.
 
 Your task
 

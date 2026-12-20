@@ -28,6 +28,9 @@ function App() {
   // The reason of the return that was created, or null if none was. It is forgotten when the page is reloaded.
   const [createdReason, setCreatedReason] = useState<string | null>(null);
 
+  // Step 2 opens only once "Return items" has been pressed.
+  const [started, setStarted] = useState(path === SETUP);
+
   // The confirmation is only shown after a return was created. Anything else unknown shows the order.
   let screen = 0;
   if (path === SETUP) screen = 1;
@@ -52,7 +55,7 @@ function App() {
   }
 
   const targets = [ORDER, SETUP, CONFIRMATION];
-  const reachable = [true, true, createdReason !== null];
+  const reachable = [true, started, createdReason !== null];
   const gutter = { maxWidth: 1200, mx: 'auto', width: '100%', px: { xs: 2, md: 6 } };
 
   return (
@@ -89,7 +92,7 @@ function App() {
               })}
             >
               {steps.map((label, i) => (
-                <Step key={label} completed={i < screen || (i === 2 && createdReason !== null && screen === 2)}>
+                <Step key={label} disabled={!reachable[i]} completed={i < screen || (i === 2 && createdReason !== null && screen === 2)}>
                   <StepButton disabled={!reachable[i]} onClick={() => go(targets[i])} aria-current={i === screen ? 'step' : undefined}>
                     {label}
                   </StepButton>
@@ -101,7 +104,7 @@ function App() {
       </Box>
 
       <Box component="main" data-grid-sm="3" sx={{ ...gutter, flex: 1, py: { xs: 4, md: 6 } }}>
-        {screen === 0 && <OrderPage onReturn={() => go(SETUP)} />}
+        {screen === 0 && <OrderPage onReturn={() => { setStarted(true); go(SETUP); }} />}
         {screen === 1 && (
           <SetupPage
             onBack={() => go(ORDER)}

@@ -4,14 +4,14 @@ Jordan manages expenses for a small design team.
 
 Three employees submitted expenses for a business trip:
 Employee	Expense	Amount
-Jordan	Hotel	€420
-Alex	Train	€85
-Morgan	Dinner	€120
+Jordan	Hotel	$420
+Alex	Train	$85
+Morgan	Dinner	$120
 
 The company has the following reimbursement rules:
-- Hotel expenses above €350 require manager approval.
-- Meals above €100 require a receipt and explanation.
-- Transport expenses below €100 are automatically approved.
+- Hotel expenses above $350 require manager approval.
+- Meals above $100 require a receipt and explanation.
+- Transport expenses below $100 are automatically approved.
 - Duplicate submissions must be flagged.
 Jordan notices that Morgan submitted the same dinner receipt twice.
 

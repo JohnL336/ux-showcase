@@ -11,12 +11,12 @@ Her itinerary:
 Emma discovers that she needs to return one day earlier, on March 17.
 The airline allows date changes, but:
 
-* The original ticket has a €35 change fee.
+* The original ticket has a $35 change fee.
 * Any fare difference must be paid.
 * The outbound flight cannot be changed.
 * The new return flight has two available options:
-   * 11:20 — €25 more expensive.
-   * 20:10 — €10 cheaper.
+   * 11:20 — $25 more expensive.
+   * 20:10 — $10 cheaper.
 
 Emma wants to understand the total cost before confirming the change.
 Your task

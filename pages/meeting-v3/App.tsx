@@ -40,6 +40,8 @@ function App() {
     expiryDays: 14,
   });
   const [sent, setSent] = useState<Sent | null>(null);
+  // Step 2 opens only once "Share with someone outside" has been pressed.
+  const [started, setStarted] = useState(() => ['share', 'confirm'].includes(new URLSearchParams(here().split('?')[1]).get('step') ?? ''));
   // The little message at the bottom, with an Undo button after a bulk confirmation.
   const [notice, setNotice] = useState<{ text: string; undo?: () => void } | null>(null);
 
@@ -121,7 +123,7 @@ function App() {
   return (
     <AppShell
       step={showSent ? 2 : sharing ? 1 : 0}
-      reachable={[true, true, sent !== null]}
+      reachable={[true, started, sent !== null]}
       onStep={(i) => go([OVERVIEW, SHARE, SENT][i])}
       onHome={() => go(OVERVIEW)}
     >
@@ -133,7 +135,7 @@ function App() {
           questions={questions}
           sharedWith={sent ? sent.settings.name.trim() || sent.settings.email : null}
           changedSinceShare={changedSinceShare}
-          onShare={() => go(SHARE)}
+          onShare={() => { setStarted(true); go(SHARE); }}
           onViewShared={() => go(SENT)}
           onEdit={(id) => go(editAddress(id))}
           onConfirmItem={(id) => updateItem(id, { status: 'verified' })}

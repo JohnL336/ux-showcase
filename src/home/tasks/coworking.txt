@@ -4,9 +4,9 @@ Alex works remotely and needs a workspace for Wednesday.
 
 Alex searches a coworking platform and finds three options:
 Workspace	Price	Availability
-Open desk	€12	Available
-Private booth	€20	Available
-Meeting room	€35	Available for 2 hours
+Open desk	$12	Available
+Private booth	$20	Available
+Meeting room	$35	Available for 2 hours
 
 Alex needs a quiet environment for two video calls, one at 10:00 and another at 14:00.
 

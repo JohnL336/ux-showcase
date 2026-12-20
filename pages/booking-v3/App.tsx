@@ -34,6 +34,8 @@ function App() {
   const [onWaitlist, setOnWaitlist] = useState(false);
   const [waitlistOpen, setWaitlistOpen] = useState(false);
   const [booked, setBooked] = useState(false);
+  // Step 2 opens only once "Book" has been pressed.
+  const [started, setStarted] = useState(() => stepOf(here()) === 'review');
   const [notice, setNotice] = useState('');
 
   const step = stepOf(path);
@@ -56,8 +58,8 @@ function App() {
     setPath(next);
   }
 
-  // The second step opens once the class has been chosen; the third once it is booked.
-  const reachable = [true, true, booked];
+  // The second step opens once a class has been picked; the third once it is booked.
+  const reachable = [true, started, booked];
   const targets = [BASE, REVIEW, CONFIRMED];
   const gutter = { maxWidth: 1200, mx: 'auto', width: '100%', px: { xs: 2, md: 6 } };
 
@@ -87,7 +89,7 @@ function App() {
               },
             })}>
             {steps.map((label, i) => (
-              <Step key={label}>
+              <Step key={label} disabled={!reachable[i]}>
                 <StepButton disabled={!reachable[i]} onClick={() => go(targets[i])} aria-current={i === screen ? 'step' : undefined}>
                   {label}
                 </StepButton>
@@ -117,7 +119,7 @@ function App() {
             yogaBooked={booked}
             onJoinWaitlist={() => setWaitlistOpen(true)}
             onLeaveWaitlist={() => setOnWaitlist(false)}
-            onBookYoga={() => go(REVIEW)}
+            onBookYoga={() => { setStarted(true); go(REVIEW); }}
           />
         )}
       </Box>

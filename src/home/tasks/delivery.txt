@@ -4,9 +4,9 @@ Sophie ordered a laptop and accessories from an electronics store.
 
 The order contains:
 Item	Price	Delivery
-Laptop	€1,299	Delayed
-Wireless mouse	€59	Ready for delivery
-Laptop sleeve	€39	Ready for delivery
+Laptop	$1,299	Delayed
+Wireless mouse	$59	Ready for delivery
+Laptop sleeve	$39	Ready for delivery
 
 The original delivery date was December 9.
 
