@@ -21,10 +21,10 @@ export const guides: Record<string, string[]> = {
     'On the last step, read "At drop-off" and press "Email me the code".',
   ],
   meeting: [
-    'Read the summary and action items.',
-    'Press "Edit" on a wrongly assigned action item, change the person and save.',
-    'Press "Share externally" and check what the consultant will receive.',
-    'Press "Review and share", then "Share now".',
+    'Under "Given to you", press "Not yours?" on the vendor budget, choose Priya Shah and save.',
+    'Open the "Summary" tab, press "Update sentence", read it and press "Confirm".',
+    'Press "Share with someone outside" and check what the consultant will and will not get.',
+    'Press "Review and share", tick the box, then "Share now".',
   ],
   coworking: [
     'Compare the workspaces for the day with two calls, and add the ones you want with "Add to plan".',
